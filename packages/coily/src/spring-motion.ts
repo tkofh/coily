@@ -319,15 +319,15 @@ export class SpringMotion extends Motion {
 
   #updateSolver() {
     if (this.#config.dampingRatio < 1) {
-      this.#underdampedSolver ||= new UnderdampedSolver(this.#state)
+      this.#underdampedSolver ??= new UnderdampedSolver(this.#state)
 
       this.#currentSolver = this.#underdampedSolver
     } else if (this.#config.dampingRatio === 1) {
-      this.#criticallyDampedSolver ||= new CriticallyDampedSolver(this.#state)
+      this.#criticallyDampedSolver ??= new CriticallyDampedSolver(this.#state)
 
       this.#currentSolver = this.#criticallyDampedSolver
     } else {
-      this.#overdampedSolver ||= new OverdampedSolver(this.#state)
+      this.#overdampedSolver ??= new OverdampedSolver(this.#state)
 
       this.#currentSolver = this.#overdampedSolver
     }
